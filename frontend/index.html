@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Churn Prediction</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: Segoe UI, Arial, sans-serif; background: #f5f8fb; color: #16202a; margin: 0; }
+.hero { background: linear-gradient(#8cc6f2, #d9eefc 70%, #f5f8fb); padding: 0 20px 20px; }
+.wrap, nav, main { max-width: 1180px; margin: auto; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; padding: 18px 0; }
+nav strong { font-size: 22px; margin-right: auto; }
+nav a { color: #16202a; text-decoration: none; }
+h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.1; max-width: 640px; margin: 28px 0 10px; }
+h2 { margin: 36px 0 14px; }
+h3 { margin: 0 0 12px; font-size: 16px; }
+.examples { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 26px; }
+.cards, .charts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.charts { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.card, fieldset { background: white; border: 1px solid #dce5ee; border-radius: 12px; padding: 16px; margin: 0; min-width: 0; }
+.card b { display: block; font-size: 30px; }
+main { max-width: 1220px; padding: 0 20px 40px; }
+.layout { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start; }
+fieldset { margin-bottom: 14px; }
+legend { font-weight: 600; font-size: 17px; float: left; width: 100%; margin-bottom: 12px; padding: 0; }
+.grid { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+label { display: flex; flex-direction: column; font-size: 14px; gap: 4px; }
+input, select { width: 100%; padding: 8px; font: inherit; border: 1px solid #b8c7d6; border-radius: 8px; background: white; color: inherit; }
+input:disabled, select:disabled { background: #eef1f4; color: #6b7a85; }
+.invalid { border: 2px solid #a3271b; }
+button { padding: 10px 20px; font: inherit; border: 1px solid #16202a; border-radius: 30px; background: white; color: #16202a; cursor: pointer; }
+button[type=submit] { background: #16202a; color: white; }
+.examples button.selected { background: #14657a; border-color: #14657a; color: white; font-weight: 600; }
+.examples button.selected::before { content: "\2713  "; }
+button[type=submit] { width: 100%; padding: 14px; font-size: 17px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #e0a100; outline-offset: 1px; }
+#result { position: sticky; top: 14px; background: white; border: 1px solid #dce5ee; border-radius: 12px; padding: 20px; min-height: 180px; }
+#result:empty::before { content: "Your prediction will appear here. Fill the form or pick an example, then press Predict churn."; color: #5a6b7a; }
+#result.stay { background: #e3f4e6; color: #1c6b2f; }
+#result.churn, #result.error { background: #fde8e6; color: #a3271b; }
+.verdict { font-size: 26px; font-weight: 700; }
+.percent { font-size: 44px; font-weight: 700; line-height: 1.2; }
+.gauge { display: block; width: 100%; max-width: 300px; margin: 8px auto 0; }
+.gauge text { font-size: 11px; fill: #16202a; }
+.center { text-align: center; }
+.row { display: grid; grid-template-columns: 110px 1fr 48px; gap: 8px; align-items: center; font-size: 14px; margin: 8px 0; }
+.row i { height: 16px; border-radius: 4px; background: #4a9fe0; }
+.row i.top { background: #d9534f; }
+.note { margin: 12px 0 0; font-size: 14px; color: #44576a; }
+table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; }
+th, td { padding: 10px; border: 1px solid #dce5ee; }
+.good { background: #e3f4e6; }
+.bad { background: #fde8e6; }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  #result { position: static; min-height: 0; }
+  nav { gap: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<nav><strong>ChurnCheck</strong><a href="#predict">Predict</a><a href="#insights">Insights</a><a href="#model">Model</a></nav>
+<h1>Find out who is likely to leave, before they do.</h1>
+<p>Enter a customer's details and get a churn prediction from our model.</p>
+<div class="examples">
+  <button type="button" id="low">Try a low-risk customer</button>
+  <button type="button" id="high">Try a high-risk customer</button>
+</div>
+<div class="cards">
+  <div class="card">ROC-AUC<b>0.855</b>Tuned XGBoost</div>
+  <div class="card">Churners caught<b>73%</b>272 of 374 in test data</div>
+  <div class="card">F1 score<b>0.640</b>Test data</div>
+  <div class="card">Decision threshold<b>45%</b>Churn at or above this</div>
+</div>
+</div>
+</header>
+<main>
+<h2 id="predict">Predict a customer</h2>
+<div class="layout">
+<form id="form" novalidate></form>
+<div id="result" aria-live="polite"></div>
+</div>
+<h2 id="insights">Churn rate by customer group</h2>
+<p>Red marks the group that leaves most often.</p>
+<div class="charts" id="charts"></div>
+<h2 id="model">Model results (test data)</h2>
+<div class="charts">
+<div class="card"><h3>Model comparison</h3>
+<table>
+<tr><th>Model</th><th>F1</th><th>ROC-AUC</th><th>PR-AUC</th></tr>
+<tr><td>Logistic Regression</td><td>.601</td><td>.847</td><td>.642</td></tr>
+<tr><td>Decision Tree</td><td>.516</td><td>.671</td><td>.391</td></tr>
+<tr><td>Random Forest</td><td>.560</td><td>.827</td><td>.615</td></tr>
+<tr><td>XGBoost default</td><td>.601</td><td>.855</td><td>.667</td></tr>
+<tr class="good"><td>XGBoost tuned (used)</td><td>.640</td><td>.855</td><td>.674</td></tr>
+</table></div>
+<div class="card"><h3>Confusion matrix</h3>
+<table>
+<tr><th></th><th>Predicted Stay</th><th>Predicted Churn</th></tr>
+<tr><th>Actual Stay</th><td class="good">831</td><td class="bad">204</td></tr>
+<tr><th>Actual Churn</th><td class="bad">102</td><td class="good">272</td></tr>
+</table>
+<p class="note">Green is correct, red is wrong: 1103 of 1409 test customers were predicted correctly.</p></div>
+</div>
+</main>
+<script>
+const yesNo = ["Yes", "No"];
+const addOn = ["Yes", "No", "No internet service"];
+const sections = {
+  Personal: [
+    ["gender", "Gender", ["Female", "Male"], "Male"],
+    ["senior_citizen", "Senior citizen", yesNo, "No"],
+    ["partner", "Partner", yesNo, "No"],
+    ["dependents", "Dependents", yesNo, "No"]
+  ],
+  Services: [
+    ["phone_service", "Phone service", yesNo, "Yes"],
+    ["multiple_lines", "Multiple lines", ["Yes", "No", "No phone service"], "No"],
+    ["internet_service", "Internet service", ["DSL", "Fiber optic", "No"], "DSL"],
+    ["online_security", "Online security", addOn, "Yes"],
+    ["online_backup", "Online backup", addOn, "Yes"],
+    ["device_protection", "Device protection", addOn, "No"],
+    ["tech_support", "Tech support", addOn, "No"],
+    ["streaming_tv", "Streaming TV", addOn, "No"],
+    ["streaming_movies", "Streaming movies", addOn, "No"]
+  ],
+  Billing: [
+    ["tenure_months", "Tenure (months)", null, 2],
+    ["monthly_charges", "Monthly charges", null, 53.85],
+    ["contract", "Contract", ["Month-to-month", "One year", "Two year"], "Month-to-month"],
+    ["paperless_billing", "Paperless billing", yesNo, "Yes"],
+    ["payment_method", "Payment method", ["Bank transfer (automatic)", "Credit card (automatic)", "Electronic check", "Mailed check"], "Mailed check"]
+  ]
+};
+const fields = Object.values(sections).flat();
+const addOns = ["online_security", "online_backup", "device_protection", "tech_support", "streaming_tv", "streaming_movies"];
+const examples = {
+  low: ["Female", "No", "Yes", "Yes", "Yes", "No", "DSL", "Yes", "Yes", "Yes", "Yes", "No", "No", 60, 60.5, "Two year", "No", "Credit card (automatic)"],
+  high: ["Male", "Yes", "No", "No", "Yes", "Yes", "Fiber optic", "No", "No", "No", "No", "Yes", "Yes", 2, 95.5, "Month-to-month", "Yes", "Electronic check"]
+};
+const form = document.getElementById("form");
+const result = document.getElementById("result");
+
+for (const [title, list] of Object.entries(sections)) {
+  const group = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = title;
+  const grid = document.createElement("div");
+  grid.className = "grid";
+  group.append(legend, grid);
+  for (const [name, text, options, start] of list) {
+    const label = document.createElement("label");
+    label.textContent = text;
+    const box = document.createElement(options ? "select" : "input");
+    box.name = name;
+    box.id = name;
+    if (options) {
+      for (const option of options) box.add(new Option(option));
+    } else {
+      box.type = "number";
+      box.required = true;
+      box.min = name === "tenure_months" ? 0 : 0.01;
+      box.step = name === "tenure_months" ? 1 : 0.01;
+    }
+    box.value = start;
+    label.appendChild(box);
+    grid.appendChild(label);
+  }
+  form.appendChild(group);
+}
+
+const button = document.createElement("button");
+button.type = "submit";
+button.textContent = "Predict churn";
+form.appendChild(button);
+
+function lock(id, off, offValue) {
+  const box = document.getElementById(id);
+  if (off) box.value = offValue;
+  else if (box.value === offValue) box.value = "No";
+  box.disabled = off;
+  for (const option of box.options) option.hidden = !off && option.value === offValue;
+}
+
+function checkServices() {
+  const noInternet = document.getElementById("internet_service").value === "No";
+  const noPhone = document.getElementById("phone_service").value === "No";
+  for (const id of addOns) lock(id, noInternet, "No internet service");
+  lock("multiple_lines", noPhone, "No phone service");
+}
+
+function selectExample(id) {
+  for (const item of document.querySelectorAll(".examples button")) {
+    item.classList.toggle("selected", item.id === id);
+    item.setAttribute("aria-pressed", item.id === id);
+  }
+}
+
+function clearResult() {
+  result.textContent = "";
+  result.className = "";
+  for (const box of form.querySelectorAll(".invalid")) box.classList.remove("invalid");
+}
+
+function showError(message) {
+  result.className = "error";
+  result.textContent = message;
+  result.scrollIntoView({ block: "nearest" });
+}
+
+function setBusy(busy) {
+  for (const item of document.querySelectorAll("button, fieldset")) item.disabled = busy;
+  button.textContent = busy ? "Checking..." : "Predict churn";
+}
+
+function showResult(data) {
+  const percent = (data.churn_probability * 100).toFixed(1);
+  const churn = data.prediction === "Churn";
+  result.className = churn ? "churn" : "stay";
+  const value = data.churn_probability * 100;
+  const shown = percent === "45.0" ? value.toFixed(2) : percent;
+  result.innerHTML = `
+    <div class="center">
+      <div class="verdict">${churn ? "Churn: likely to leave" : "Stay: likely to stay"}</div>
+      <svg class="gauge" viewBox="0 -8 220 138" role="img" aria-label="Churn probability ${shown}%, threshold 45%">
+        <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#5cb874" stroke-width="22" pathLength="100" stroke-dasharray="45 100"/>
+        <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#e0685c" stroke-width="22" pathLength="100" stroke-dasharray="55 100" stroke-dashoffset="-45"/>
+        <line x1="110" y1="6" x2="110" y2="34" stroke="#16202a" stroke-width="3" transform="rotate(-9 110 110)"/>
+        <text x="93" y="2" text-anchor="middle">45%</text>
+        <line x1="110" y1="110" x2="110" y2="36" stroke="#16202a" stroke-width="5" stroke-linecap="round" transform="rotate(${value * 1.8 - 90} 110 110)"/>
+        <circle cx="110" cy="110" r="8" fill="#16202a"/>
+        <text x="20" y="128" text-anchor="middle">0%</text>
+        <text x="200" y="128" text-anchor="middle">100%</text>
+      </svg>
+      <div class="percent">${shown}%</div>
+      <div>chance of churn. The model predicts Churn from 45% upwards.</div>
+    </div>`;
+  result.scrollIntoView({ block: "nearest" });
+}
+
+for (const id of ["low", "high"]) {
+  document.getElementById(id).addEventListener("click", () => {
+    fields.forEach(([name], i) => document.getElementById(name).value = examples[id][i]);
+    checkServices();
+    clearResult();
+    selectExample(id);
+    form.requestSubmit();
+  });
+}
+
+form.addEventListener("input", () => {
+  clearResult();
+  selectExample("");
+});
+form.addEventListener("change", () => {
+  checkServices();
+  clearResult();
+  selectExample("");
+});
+checkServices();
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearResult();
+  const wrong = [...form.querySelectorAll("input")].filter((box) => !box.checkValidity());
+  if (wrong.length) {
+    for (const box of wrong) box.classList.add("invalid");
+    wrong[0].focus();
+    showError("Please fix: tenure must be a whole number (0 or more), and monthly charges must be above 0 with at most 2 decimals.");
+    return;
+  }
+  const customer = {};
+  for (const [name, , options] of fields) {
+    const value = document.getElementById(name).value;
+    customer[name] = options ? value : Number(value);
+  }
+  setBusy(true);
+  try {
+    const response = await fetch("http://127.0.0.1:8000/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(customer)
+    });
+    if (response.status === 422) {
+      const problem = await response.json();
+      const details = Array.isArray(problem.detail)
+        ? problem.detail.map((item) => `${item.loc[item.loc.length - 1]}: ${item.msg}`).join("; ")
+        : problem.detail;
+      showError(`The server rejected the values. ${details}`);
+    } else if (!response.ok) {
+      showError(`The server had an error (code ${response.status}). Check the backend terminal.`);
+    } else {
+      showResult(await response.json());
+    }
+  } catch (error) {
+    showError("Cannot reach the server. Start it with: venv\\Scripts\\python.exe -m uvicorn main:app --reload");
+  } finally {
+    setBusy(false);
+  }
+});
+const rates = {
+  "Contract": [["Month-to-month", 42.7], ["One year", 11.3], ["Two year", 2.8]],
+  "Tenure (months)": [["0-12", 47.4], ["13-24", 28.7], ["25-36", 21.6], ["37-48", 19.0], ["49-60", 14.4], ["61-72", 6.6]],
+  "Internet service": [["DSL", 19.0], ["Fiber optic", 41.9], ["No", 7.4]]
+};
+const notes = {
+  "Contract": "Month-to-month customers leave about 15 times as often as two-year customers.",
+  "Tenure (months)": "Newer customers are the most likely to leave.",
+  "Internet service": "Fiber optic customers leave about twice as often as DSL customers."
+};
+for (const [title, rows] of Object.entries(rates)) {
+  const highest = Math.max(...rows.map((row) => row[1]));
+  const bars = rows.map(([name, rate]) => `<div class="row"><span>${name}</span><div><i class="${rate === highest ? "top" : ""}" style="display: block; width: ${rate * 2}%"></i></div><span>${rate.toFixed(1)}%</span></div>`).join("");
+  document.getElementById("charts").innerHTML += `<div class="card"><h3>${title}</h3>${bars}<p class="note">${notes[title]}</p></div>`;
+}
+</script>
+</body>
+</html>
