@@ -25,7 +25,7 @@ async function api(url, body) {
 const form = document.querySelector("form[data-action]");
 if (form) form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const button = form.querySelector("button"), label = button.textContent;
+  const button = form.querySelector("button:not([type=button])"), label = button.textContent;
   const errorBox = form.querySelector(".error");
   errorBox.textContent = "";
   const data = Object.fromEntries(new FormData(form));

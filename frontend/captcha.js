@@ -2,7 +2,7 @@
   const form = document.querySelector("input[type=password]")?.form;
   if (!form) return;
   const box = document.createElement("div");
-  box.style.margin = "10px 0";
+  box.style.margin = "6px 0 0";
   (form.querySelector("button[type=submit], button:not([type])") || form.lastElementChild).before(box);
   let widget;
   window.captchaReady = async () => {

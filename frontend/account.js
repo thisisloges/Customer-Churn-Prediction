@@ -2,7 +2,7 @@
   const open = html => {
     const d = document.createElement("dialog");
     d.style.cssText = "border:0;border-top:6px solid #ffc43d;border-radius:8px 30px;padding:24px;width:min(380px,90vw);background:#fff8e8;color:#101a3d";
-    d.innerHTML = html + '<form method="dialog"><button style="margin-top:12px">Close</button></form>';
+    d.innerHTML = html + '<form method="dialog" style="text-align:right"><button style="margin-top:14px;padding:7px 24px;font:600 15px Inter,sans-serif;background:#ffc43d;color:#101a3d;border:2px solid #101a3d;border-bottom-width:4px;border-radius:40px;cursor:pointer">Close</button></form>';
     d.onclose = () => d.remove();
     document.body.append(d);
     d.showModal();
@@ -25,11 +25,13 @@
       link = document.createElement("button");
       link.type = "button";
       link.textContent = "Forgot password?";
-      loginForm.append(link);
+      link.style.cssText = "display:block;margin:6px 0 0 auto;padding:0;border:0;background:none;cursor:pointer;"
+        + "font:600 14px Inter,sans-serif;color:#1c2a6b;text-decoration:underline #c9a45c 2px;text-underline-offset:4px";
+      loginForm.querySelector(".show").after(link);
     }
     link.onclick = () => open(business
       ? "<h3>Check your official mail</h3><p>A reset link has been sent to your company’s official mail ID. If you cannot find it, please contact your admin.</p>"
-      : "<h3>Check your mail</h3><p>If this email is registered, a reset link has been sent to it. Please check your inbox and spam folder.</p>");
+      : "<h3>Password reset</h3><p>Password reset isn’t available yet. If you signed up with Google, use Continue with Google.</p>");
     return;
   }
 
