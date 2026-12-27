@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -45,6 +46,7 @@ app.add_middleware(
     SessionMiddleware,
     secret_key=SECRET_KEY,
     same_site="lax",
+    https_only=bool(os.getenv("RENDER")),  # Render sets this
     max_age=8 * 60 * 60,  # login lasts 8 hours
 )
 @app.middleware("http")

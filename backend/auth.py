@@ -1,3 +1,4 @@
+import os
 import secrets
 from pathlib import Path
 
@@ -13,11 +14,13 @@ from limit import login_limit
 from database import SessionLocal
 from models import Company, User
 
-# Secret used to sign cookies, created on the first run
-KEY_FILE = Path(__file__).parent / "secret.key"
-if not KEY_FILE.exists():
-    KEY_FILE.write_text(secrets.token_hex(32))
-SECRET_KEY = KEY_FILE.read_text().strip()
+# Secret used to sign cookies: from the host's settings, or a local file
+SECRET_KEY = os.getenv("SESSION_SECRET", "")
+if not SECRET_KEY:
+    KEY_FILE = Path(__file__).parent / "secret.key"
+    if not KEY_FILE.exists():
+        KEY_FILE.write_text(secrets.token_hex(32))
+    SECRET_KEY = KEY_FILE.read_text().strip()
 
 hasher = PasswordHash.recommended()
 # Checked for unknown emails, so both failures take similar time
