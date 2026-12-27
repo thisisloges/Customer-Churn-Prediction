@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Partner log in | TeleInfo</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,system-ui,sans-serif;background:#101a3d;color:#fff}
+header{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 5vw;background:#101a3d;border-bottom:1px solid #c9a45c66}
+.brand{display:flex;align-items:center;font-size:25px;font-weight:700;color:#fff;text-decoration:none}.brand img{width:36px;margin-right:6px}.brand b{color:#19b5ee}.brand small{font-size:13px;font-weight:500;color:#e3bd6c;border-left:1px solid #c9a45c;padding-left:10px;margin-left:10px}
+nav a{color:#fff;text-decoration:none;margin-left:18px;border-bottom:2px solid transparent;transition:.2s}nav a:hover,nav a:focus-visible{border-color:#ffc43d;color:#ffc43d}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 62px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7vw;padding:36px 20px 70px;background:radial-gradient(circle at 50% 0,#3a55ad,#1b2760 55%,#101a3d)}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:none;stroke:#c9a45c;stroke-width:2;stroke-linecap:round;opacity:.45;transition:translate .3s ease-out}
+.ring{animation:pulse 2.4s ease-in-out infinite}.flow{stroke:#19b5ee;stroke-dasharray:8 14;animation:flow 3s linear infinite}
+rect{fill:#e3bd6c55;transform-box:fill-box;transform-origin:bottom;animation:bar 2.5s ease-in-out infinite alternate}
+.trend{stroke:#ffc43d;stroke-width:4;stroke-dasharray:600;animation:draw 5s ease-in-out infinite alternate}.spin{stroke-width:16;stroke-dasharray:150 40 70 40;animation:turn 12s linear infinite;transform-origin:1080px 470px}
+@keyframes pulse{50%{opacity:.2}}@keyframes flow{to{stroke-dashoffset:-44}}@keyframes bar{from{scale:1 .5}}@keyframes draw{from{stroke-dashoffset:600}}@keyframes turn{to{rotate:360deg}}
+.intro{max-width:430px}.intro h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 14px}.intro p{color:#d5d9f5;margin:0 0 18px}
+ul{list-style:none;padding:0;margin:0}li{margin:10px 0;transition:.2s}li:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffc43d;box-shadow:0 0 12px #ffc43d;margin-right:12px}li:hover{translate:8px 0;color:#ffc43d}
+.people{display:flex;margin-top:12px}.people svg{width:90px;height:135px;fill:none;stroke:#cfd8ff;stroke-width:3}
+form{width:100%;max-width:360px;background:linear-gradient(150deg,#fff3da,#eee6ff);color:#141c3a;border:1px solid #c9a45c;border-radius:18px;padding:28px;box-shadow:0 24px 60px #0008}
+form h2{margin:0;font-size:25px}form>p{margin:4px 0 16px;color:#43558c}label{display:block;font-weight:600;margin-top:12px}
+input:not([type=checkbox]){display:block;width:100%;padding:10px 12px;margin-top:4px;border:1px solid #43558c;border-radius:9px;font:inherit}input:focus{outline:3px solid #ffc43d}
+.row{display:flex;justify-content:space-between;margin:10px 0 16px;font-size:13px}.row label{margin:0;font-weight:400}.row button{border:0;background:none;color:#2447d6;cursor:pointer;font:inherit;padding:0}
+.go{width:100%;border:0;border-radius:9px;padding:10px;font:600 15px Inter,system-ui,sans-serif;background:linear-gradient(120deg,#ffc43d,#ff9f1c);color:#101a3d;cursor:pointer;transition:.2s}.go:hover,.go:focus-visible{box-shadow:0 0 22px #ff9f1c;translate:0 -2px}
+.error{color:#a3152b;font-weight:600;margin:8px 0 0}#help{font-size:13px;margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><a class="brand" href="/"><img src="logo.png" alt="">Tele<b>Info</b><small>Business Partner</small></a><nav><a href="/">Home</a><a href="/#about">About</a><a href="customer-login.html">Customer log in</a></nav></header>
+<main><svg class="art" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path class="flow" d="M100 120C300 10 450 130 600 60S950 10 1100 120M0 520C200 430 400 620 600 530S1000 440 1200 540"/>
+<g transform="translate(100 100)"><path d="M-30 190L0 40L30 190M-20 140H20M-25 165H25M-20 140L25 165M20 140L-25 165M-10 90L20 140M10 90L-20 140"/><path class="ring" d="M-22 20q-16 20 0 40M22 20q16 20 0 40M-44 4q-30 36 0 72M44 4q30 36 0 72"/><circle cx="0" cy="40" r="6"/></g><g transform="translate(1100 100)"><path d="M-30 190L0 40L30 190M-20 140H20M-25 165H25M-20 140L25 165M20 140L-25 165M-10 90L20 140M10 90L-20 140"/><path class="ring" d="M-22 20q-16 20 0 40M22 20q16 20 0 40M-44 4q-30 36 0 72M44 4q30 36 0 72"/><circle cx="0" cy="40" r="6"/></g><rect x="70" y="570" width="20" height="30" rx="4" style="animation-delay:-0.0s"/><rect x="104" y="550" width="20" height="50" rx="4" style="animation-delay:-0.6s"/><rect x="138" y="560" width="20" height="40" rx="4" style="animation-delay:-1.2s"/><rect x="172" y="530" width="20" height="70" rx="4" style="animation-delay:-1.7999999999999998s"/><rect x="206" y="540" width="20" height="60" rx="4" style="animation-delay:-2.4s"/><rect x="240" y="510" width="20" height="90" rx="4" style="animation-delay:-3.0s"/>
+<path class="trend" d="M880 290L940 250L990 275L1050 200L1110 225L1180 140"/><circle class="spin" cx="1080" cy="470" r="50"/></svg>
+<section class="intro"><h1>Every connection is a customer. Know yours.</h1><p>Your business view of plans, services and feedback, in one place.</p>
+<ul><li>See your customers as clear charts</li><li>Hear what they say about your service</li><li>Find any customer in seconds</li></ul>
+<div class="people" aria-hidden="true"><svg viewBox="0 0 200 300"><use href="people.svg#m"/></svg><svg viewBox="0 0 200 300"><use href="people.svg#w"/></svg></div></section>
+<form id="login"><h2>Welcome back, partner</h2><p>Your customers are one log in away.</p>
+<label>Company ID<input name="company_id" placeholder="Your Company ID" required autofocus autocomplete="username"></label>
+<label>Password<input id="pw" name="password" type="password" required autocomplete="current-password"></label>
+<div class="row"><label><input type="checkbox" onchange="pw.type=this.checked?'text':'password'"> Show password</label><button type="button" data-forgot="business">Forgot password?</button></div>
+
+<button class="go">Log in</button><p class="error" role="alert"></p></form></main>
+<script>addEventListener("pointermove",e=>{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".art").style.translate=`${(e.clientX/innerWidth-.5)*-18}px ${(e.clientY/innerHeight-.5)*-12}px`})</script>
+<script src="biz.js"></script><script src="account.js?v=1"></script><script src="captcha.js?v=1"></script><script src="cookies.js?v=1"></script></body></html>

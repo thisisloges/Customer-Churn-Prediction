@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My account | TeleInfo</title><link rel="stylesheet" href="dash.css"></head><body>
+<svg class="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-50 180C200 40 420 330 640 190S1000 40 1260 200"/><path d="M-50 230C220 110 430 380 660 240S1010 100 1260 260"/><path d="M-50 640C250 500 480 760 740 610S1080 520 1260 660"/><path d="M-50 690C250 570 500 800 760 660S1080 580 1260 710"/></svg>
+<svg class="folk l" viewBox="0 0 200 300" aria-hidden="true"><use href="people.svg#w"/></svg><svg class="folk r" viewBox="0 0 200 300" aria-hidden="true"><use href="people.svg#m"/></svg>
+<header><a class="brand" href="/"><img src="logo.png" alt="">Tele<b>Info</b></a><nav><a href="#top">Overview</a><a href="#net">Services</a><a href="#care">Care</a><a href="#help">Feedback</a></nav><span><button class="pill ghost" id="accBtn">Your account</button><button class="pill gold" id="out">Log out</button></span></header>
+<main id="top">
+<div class="greet"><div><h1 id="hello">Hello</h1><p id="sub"></p></div><svg viewBox="0 0 200 300" aria-hidden="true"><use id="me"/></svg></div>
+<div class="grid">
+<section class="card plan rise"><small>Your plan</small><span class="badge" id="badge"></span><h2 id="plan"></h2><p id="speed"></p><strong id="price"></strong><p>a month</p><dl><dt>Status</dt><dd class="ok">Active</dd><dt>Payment due</dt><dd id="due"></dd><dt>Due on</dt><dd id="date"></dd></dl><button class="pill gold" id="billBtn">View bill</button></section>
+<section class="card rise"><small>Data used this month</small><div class="gauge" id="gauge"><div><strong id="left"></strong><span id="of"></span></div></div><div class="row"><button class="pill line" id="usage">Check usage</button></div></section>
+<section class="banner rise" id="banner" aria-live="polite"><h2></h2><p></p><button class="pill gold"></button><div class="dots"></div><button class="more" id="more">More offers</button></section>
+</div>
+<section id="net" class="net"><div><h2 class="title">Your connection map</h2><p class="lead" id="lead"></p><div class="map" id="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none" id="wires"></svg><div class="hub"><img src="logo.png" alt="You"></div></div></div><aside class="card" id="info" aria-live="polite"></aside></section>
+<section id="care"><h2 class="title">Care for your line</h2><div class="care">
+<article class="card"><h3>Your line now</h3><svg class="pulse" viewBox="0 0 200 40" aria-hidden="true"><path d="M0 20H60L70 6L82 34L94 12L102 20H200"/></svg><p class="ok">✓ Connected and working</p><dl id="line"></dl></article>
+<article class="card"><h3>Fix a problem</h3><p>What is wrong?</p><div class="quick" id="issues"></div><ol id="steps"></ol><button class="pill blue" id="report" hidden>Still not fixed? Tell us</button></article>
+<article class="card"><h3>This bill cycle</h3><strong id="days"></strong><p>days until your next bill</p><div class="track"><i id="cycle"></i></div><p id="cycleText"></p><p>Need help? <a href="mailto:connect.loges@gmail.com">connect.loges@gmail.com</a></p></article></div></section>
+<section id="help" class="card help"><h2 class="title">Share feedback</h2><form id="fb"><div class="stars" id="stars"></div><label>Topic<select name="topic"><option>Service quality</option><option>Billing</option><option>Plans &amp; offers</option><option>Website</option><option>Other</option></select></label><label>Message<textarea name="message" rows="3" minlength="3" maxlength="1000" required></textarea></label><button class="pill gold">Send feedback</button><p id="said" role="status"></p></form><ul id="past"></ul></section>
+</main>
+<dialog id="pop"><h2></h2><div></div><form method="dialog"><button class="pill line">Close</button></form></dialog>
+<script src="dash.js"></script><script src="notify.js?v=1"></script><script src="account.js?v=1"></script><script src="cookies.js?v=1"></script></body></html>

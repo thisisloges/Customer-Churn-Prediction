@@ -1,0 +1,37 @@
+.login .card{max-width:460px;animation:enter .6s both}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+fieldset{border:0;margin-top:14px;min-width:0}legend{font-weight:600;margin-bottom:6px}
+.pick{position:relative;margin:0;display:flex}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{flex:1;display:grid;justify-items:center;align-content:center;text-align:center;padding:10px 6px;background:#fffc;border:2px solid #59669a66;border-radius:18px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.pick i{font-style:normal;font-size:28px}.pick i:empty{display:none}.pick b{font-weight:600}.pick small{font-weight:400;font-size:13px;opacity:.75}
+.pick span:hover{transform:translateY(-3px);box-shadow:0 8px 18px #1b276033}
+.pick input:checked+span{background:linear-gradient(140deg,#2b3d86,#19245a);border-color:#ffc43d;color:#fff;box-shadow:0 0 18px #ffc43d99}
+.pick input:focus-visible+span{outline:3px solid #19b5ee;outline-offset:2px}
+.card .btn,dialog .btn{transition:box-shadow .2s,transform .2s}
+.card .btn:hover,.card .btn:focus-visible,dialog .btn:hover,dialog .btn:focus-visible{box-shadow:0 0 22px #ffc43d;transform:translateY(-2px)}
+.details .card{max-width:640px}.details h1{text-align:center}
+[hidden]{display:none!important}
+.bars{display:flex;justify-content:center;align-items:flex-end;gap:7px;height:34px}
+.bars i{width:12px;height:12px;border-radius:4px;background:#59669a40;transition:background .3s,box-shadow .3s}
+.bars i:nth-child(2){height:22px}.bars i:nth-child(3){height:32px}
+.bars i.on{background:#ffb81c;box-shadow:0 0 12px #ffc43d}
+.count,.why{text-align:center;font-size:14px;color:#4a557f;margin-top:8px}
+.age input{font-size:24px;text-align:center}
+section:not([hidden]){animation:enter .45s both}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:12px 20px;border-radius:20px;background:#101a3d;color:#fff}
+.total strong{font:600 28px "Playfair Display",serif;color:#ffc43d}
+.details .card>.two .btn{width:100%}
+dialog{animation:enter .5s both;box-shadow:0 0 40px #ffc43d55}dialog h2{text-align:center}
+.agree{display:flex;gap:12px;align-items:flex-start;font-weight:400;margin:18px 0 4px;text-align:left}
+.agree input{width:22px;height:22px;flex:none;accent-color:#2b3d86}
+dialog .btn{display:block;width:100%}
+@media(max-width:560px){.details .three{grid-template-columns:repeat(2,minmax(0,1fr))}.login .card{padding:22px 16px}nav span a{width:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-height:860px) and (min-width:761px){
+.login:not(.details){min-height:0;padding:8px 16px 18px}.login:not(.details) .card{padding:16px 28px}
+.login:not(.details) h1{font-size:26px}.login:not(.details) label{margin-top:6px}
+.login:not(.details) input{padding:6px 12px}.login:not(.details) fieldset{margin-top:6px}
+.login:not(.details) .pick span{padding:5px}.login:not(.details) .btn{margin-top:8px;padding:6px 24px}
+.login:not(.details) .tag{margin-top:4px;font-size:17px}}
