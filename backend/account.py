@@ -34,7 +34,8 @@ def mine(db, request):
 def read(request: Request):
     with SessionLocal() as db:
         record = mine(db, request)
-        return {"name": record.name, "phone": record.details.get("phone", "")}
+        return {"name": record.name, "phone": record.details.get("phone", ""),
+                "google": "google_sub" in record.details}
 
 
 @router.post("/profile")

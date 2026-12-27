@@ -169,7 +169,7 @@ def months_since(start):
 
 def public(record):
     return {"name": record.name, "plan": record.plan, "joined": str(record.joined),
-            **record.details, "tenure_months": months_since(record.joined)}
+            **{k: v for k, v in record.details.items() if k != "google_sub"}, "tenure_months": months_since(record.joined)}
 
 
 @router.get("/mine")

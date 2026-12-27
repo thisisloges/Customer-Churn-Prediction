@@ -15,6 +15,7 @@ from business import router as business_router
 from churn import router as churn_router
 from account import router as account_router
 from captcha import human, router as captcha_router
+from google_login import router as google_router
 from database import engine
 from models import Base
 from portal import router as portal_router
@@ -51,6 +52,8 @@ async def no_stale_pages(request, call_next):
     # The browser must check for a newer file before reusing a saved one
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-cache"
+    # Google asks for this when testing on http://localhost
+    response.headers["Referrer-Policy"] = "no-referrer-when-downgrade"
     return response
 
 
@@ -60,6 +63,7 @@ app.include_router(business_router)
 app.include_router(churn_router)
 app.include_router(account_router)
 app.include_router(captcha_router)
+app.include_router(google_router)
 
 
 @app.get("/index.html", include_in_schema=False)

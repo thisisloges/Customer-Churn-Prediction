@@ -43,7 +43,7 @@
     let profile = null;
     if (portal === "customer") profile = await fetch("/account/profile").then(r => r.ok ? r.json() : null).catch(() => null);
     const d = open((profile ? `<h3>Your details</h3><form id="pf">${field("name", "Name")}${field("phone", "Mobile number", "tel")}<button>Save details</button><p role="status"></p></form>` : "") +
-      `<h3>Change password</h3><form id="pw1">${field("current", "Current password", "password")}${field("new", "New password (8 or more)", "password")}<button>Change password</button><p role="status"></p></form>`);
+      (profile?.google ? "" : `<h3>Change password</h3><form id="pw1">${field("current", "Current password", "password")}${field("new", "New password (8 or more)", "password")}<button>Change password</button><p role="status"></p></form>`));
     if (profile) {
       const f = d.querySelector("#pf");
       f.elements.name.value = profile.name;
@@ -51,6 +51,6 @@
       f.onsubmit = e => { e.preventDefault(); send(f, "/account/profile"); };
     }
     const p = d.querySelector("#pw1");
-    p.onsubmit = e => { e.preventDefault(); send(p, "/account/password", {portal}); };
+    if (p) p.onsubmit = e => { e.preventDefault(); send(p, "/account/password", {portal}); };
   };
 })();
