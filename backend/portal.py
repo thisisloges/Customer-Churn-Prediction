@@ -7,6 +7,7 @@ from sqlalchemy import select
 
 from auth import current_user, hasher
 from captcha import human
+from limit import signup_limit
 from database import SessionLocal
 from models import Company, CustomerRecord, Feedback, User
 from schemas import INTERNET_ADDONS, Customer
@@ -105,7 +106,7 @@ def my_record(db, request):
     return record
 
 
-@router.post("/signup", dependencies=[Depends(human)])
+@router.post("/signup", dependencies=[Depends(human), Depends(signup_limit)])
 def signup(data: SignUp, request: Request):
     email = data.email.strip().lower()
     with SessionLocal() as db:

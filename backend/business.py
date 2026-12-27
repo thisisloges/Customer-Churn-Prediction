@@ -8,6 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from auth import DUMMY_HASH, current_user, hasher
 from captcha import human
+from limit import login_limit
 from database import DB_PATH, Base, SessionLocal, engine
 from models import Company, CustomerRecord, Feedback, User
 from portal import ADDON_PRICE, PLANS, public
@@ -56,7 +57,7 @@ def ensure_codes(db):
     db.commit()
 
 
-@router.post("/login", dependencies=[Depends(human)])
+@router.post("/login", dependencies=[Depends(login_limit), Depends(human)])
 def login(data: Login, request: Request):
     with SessionLocal() as db:
         ensure_codes(db)

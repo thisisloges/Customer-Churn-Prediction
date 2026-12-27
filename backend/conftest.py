@@ -3,3 +3,12 @@ import main
 from captcha import human
 
 main.app.dependency_overrides[human] = lambda: None
+
+
+import pytest
+import limit
+
+
+@pytest.fixture(autouse=True)
+def fresh_limits():
+    limit.clear()

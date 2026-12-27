@@ -8,7 +8,7 @@ if (form) form.onsubmit = async e => {
   e.preventDefault();
   const res = await post("/biz/login", Object.fromEntries(new FormData(form))).catch(() => null);
   if (res?.ok) location.href = "business.html";
-  else $(".error").textContent = res?.status === 401 ? "Wrong Company ID or password." : "Could not log in. Check that the server is running.";
+  else { const d = res && await res.json().catch(() => null); $(".error").textContent = typeof d?.detail === "string" ? d.detail : "Could not log in. Check that the server is running."; }
 };
 else start();
 

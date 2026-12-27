@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from captcha import human
+from limit import login_limit
 from database import SessionLocal
 from models import Company, User
 
@@ -44,7 +45,7 @@ def current_user(db, request, portal):
     return user
 
 
-@router.post("/login", dependencies=[Depends(human)])
+@router.post("/login", dependencies=[Depends(login_limit), Depends(human)])
 def login(data: LoginRequest, request: Request):
     with SessionLocal() as db:
         email = data.email.strip().lower()
