@@ -1,27 +1,25 @@
-﻿# TeleInfo Progress
+# TeleInfo Progress
 
-Last updated: 2026-12-27 (written from a code review; the app and tests were NOT run during this review)
+Last updated: 2026-12-27
 
-## Built (present in the code)
-- Public pages: home, about, cookie notice.
-- Customer: sign-up, login, profile details step, dashboard, feedback, offers, profile and password change.
-- Business: login with Company ID, dashboard, customer search, churn risk with reasons, "call first" list, send offer.
-- Security: Argon2 password hashing, business login required for /predict, company-level data filtering.
-- CAPTCHA: Cloudflare Turnstile on sign-up and both logins (test keys unless real keys are set).
+## Done
+- Public pages, customer portal and business portal.
+- Argon2 passwords, Turnstile human check, attempt limits, company-level data filtering.
+- Google sign-in for customers (mentor request).
+- Deployed on Render with a Neon database: https://teleinfo-pwn7.onrender.com
 
-## Not verified
-- Tests: 20 passed, 1 warning (2026-12-27).
-- Pages have not been checked in a browser during this review.
+## Checked
+- 25 tests passed on the PC (2026-12-27).
+- A login test on the live site was reported working.
+- Not every page or feature has been checked on the live site.
 
-## Pending, in order
-1. Run tests (back up backend/churn.db first) and fix failures.
-2. Check the pages in the browser.
-3. Upload to GitHub (only after approval).
-4. Fix the Cloudflare error.
-5. Google sign-in (mentor request; customer accounts only).
-6. Further authentication, if time allows (scope to be agreed).
+## Pending
+1. Check each page and both logins on the live site.
+2. Further authentication, such as OTP (scope to be agreed with mentor).
+3. Mentor's other improvements.
 
 ## Notes
 - Never retrain or modify backend/CusChurnPred.joblib.
 - backend/new_accounts.py deletes hand-made accounts. Do not re-run it casually.
+- The free Render plan sleeps after 15 minutes without visitors.
 - No git push, database reset or data deletion without approval.
